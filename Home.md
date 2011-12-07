@@ -10,3 +10,10 @@ All you have to do is dial up some white noise on your synth of choice, then put
 ***
 
 http://www.soundonsound.com/sos/may10/articles/pads.htm
+
+
+***
+
+http://www.soundonsound.com/sos/jan10/articles/warmingsynths.htm
+
+If your synths sound too clean, some carefully selected low-harmonic distortion can add body, richness and thickness. It’s something that works particularly well on drum machines and bass lines, but you can warm up pad and lead sounds too, while preventing them dominating the mix.
