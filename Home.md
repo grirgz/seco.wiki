@@ -1,1 +1,7 @@
-Welcome to the seko wiki!
+Je bookmark ici quelques techniques de synthèse sonore a essayer
+
+***
+
+http://www.soundonsound.com/sos/jul11/articles/sound-design.htm
+
+All you have to do is dial up some white noise on your synth of choice, then put that through a low‑pass filter with the resonance set to about 50‑60 percent. For extra width, pop everything through a ping‑pong delay clocked to the tempo of your track and set the wet/dry balance to about 40:60 in dry’s favour. Then simply close the filter all the way down and gradually open it up until you get to your chorus, backing the resonance off until the filter is fully open. The resulting noise will be a sweeping whoosh that comes up from nowhere and will add width, interest and drama, effectively doing the job of a reverse cymbal or swell.
