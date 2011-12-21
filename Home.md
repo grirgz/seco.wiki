@@ -39,3 +39,7 @@ des fous electroniquement malades de l'audio
 
 http://www.ciat-lonbarde.net
 http://doc.sccode.org/Classes/Warp1.html
+***
+
+exemples du livre pour sound design
+http://en.wikibooks.org/wiki/Designing_Sound_in_SuperCollider
