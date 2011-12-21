@@ -21,3 +21,21 @@ If your synths sound too clean, some carefully selected low-harmonic distortion 
 ***
 
 http://www.soundonsound.com/sos/mar06/articles/qa0306_1.htm
+
+***
+
+effet doppler
+
+http://help.sccode.org/BinaryOps/hypot.html
+
+***
+
+time / pitch shift
+http://plugin.sccode.org/JoshUGens/help/WarpZ.html
+
+***
+
+des fous electroniquement malades de l'audio
+
+http://www.ciat-lonbarde.net
+http://doc.sccode.org/Classes/Warp1.html
