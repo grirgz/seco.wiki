@@ -1,3 +1,5 @@
+http://new-supercollider-mailing-lists-forums-use-these.2681727.n2.nabble.com/getting-good-results-from-Onset-td6878664.html
+
 Unless I misunderstood, segmentation works for this sort of thing.
 Cheers
 
