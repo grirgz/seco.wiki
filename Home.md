@@ -48,3 +48,6 @@ http://en.wikibooks.org/wiki/Designing_Sound_in_SuperCollider
 
 instruments numeriques:
 http://vipre.uws.edu.au/dmi/
+
+techniques de synthese
+http://www.harmonycentral.com/docs/DOC-2124
