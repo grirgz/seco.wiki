@@ -51,3 +51,6 @@ http://vipre.uws.edu.au/dmi/
 
 techniques de synthese
 http://www.harmonycentral.com/docs/DOC-2124
+
+comprendre le son
+http://cnx.org/content/m13861/latest/?collection=col10214/latest
