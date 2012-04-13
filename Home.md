@@ -62,3 +62,5 @@ http://www.knowyourgenre.com/
 songsmith http://www.pillowsopher.com/blog/?p=58
 
 sc code http://wiki.dxarts.washington.edu/groups/general/wiki/28585/Digital_Sound_Synthesis__Code_Examples.html
+
+sc code http://www.smallbutdigital.com/code/sc/
