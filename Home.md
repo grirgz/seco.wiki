@@ -58,3 +58,5 @@ http://cnx.org/content/m13861/latest/?collection=col10214/latest
 illusions sonores http://www.cs4fn.org/illusions/soundillusion.php
 
 http://www.knowyourgenre.com/
+
+songsmith http://www.pillowsopher.com/blog/?p=58
