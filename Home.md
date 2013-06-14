@@ -1,6 +1,6 @@
 Seco is a graphical sequencer written in Supercollider.
 
-Features:
+Some features:
 
 - timeline
 - modulation
