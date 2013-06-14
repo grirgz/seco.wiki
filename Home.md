@@ -10,4 +10,6 @@ Features:
 - audio and midi recording
 - complex synth guis
 
-See screenshots here : [[screenshots]]
+track example: https://soundcloud.com/insomniark/viens-voir
+
+See screenshots here: [[screenshots]]
