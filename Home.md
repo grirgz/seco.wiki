@@ -12,4 +12,4 @@ Features:
 
 track example: https://soundcloud.com/insomniark/viens-voir
 
-See screenshots here: [[screenshots]]
+See screenshots here: https://seco.trovebox.com/photos/list
