@@ -1,6 +1,6 @@
 Seco is a graphical sequencer written in Supercollider.
 
-main features:
+Main features:
 
 - timeline
 - modulation
@@ -10,6 +10,6 @@ main features:
 - audio and midi recording
 - complex synth guis
 
-track example: https://soundcloud.com/insomniark/viens-voir
-
 See screenshots here: https://seco.trovebox.com/photos/list
+
+Track example: https://soundcloud.com/insomniark/viens-voir
