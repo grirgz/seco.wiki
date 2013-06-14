@@ -8,5 +8,6 @@ Features:
 - note editor
 - sampler
 - audio and midi recording
+- complex synth guis
 
 See screenshots here : [[screenshots]]
