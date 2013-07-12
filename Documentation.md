@@ -102,20 +102,20 @@ It's automatically named after the library node name with a number added at the 
 
 ## Main shortcuts:
 
-play the node: F5
-stop the node: F6
-mute a node: F7
-panic (stop all synths and patterns by calling thisProcess.stop): F8
+* play the node: F5
+* stop the node: F6
+* mute a node: F7
+* panic (stop all synths and patterns by calling thisProcess.stop): F8
 
 You can select the others node slots using the numeric keypad. Then you can add others live node into the slots
 
-play all the 8 node slots as a Ppar: ctrl-F5
-stop all the 8 node slots as a Ppar: ctrl-F8
-solo the selected node (mute all others nodes in the 8 slots): ctrl-F7
-press again ctrl-F7 to unsolo it
+* play all the 8 node slots as a Ppar: ctrl-F5
+* stop all the 8 node slots as a Ppar: ctrl-F8
+* solo the selected node (mute all others nodes in the 8 slots): ctrl-F7
+* press again ctrl-F7 to unsolo it
 
-change the tempo: ctrl-alt-e
-change the quant: ctrl-alt-q
+* change the tempo: ctrl-alt-e
+* change the quant: ctrl-alt-q
 
 ## The node parameters
 
@@ -127,11 +127,11 @@ There is a slider to adjust the value. Seco automatically allocate a bus for eac
 
 The first two lines are for special parameters, some are only used by Pbind. They mainly control the notes score rather than the synths parameters.
 
-- stepline: a very special parameter showing the current mode of the node. the default mode is \stepline, which is just a sequence of 8 notes (more information below)
-- amp: a simple synth parameter, controlling the amplification/level/volume/gain. You can also find it on the bottom part of Side GUI.
-- dur: like the \dur key in Pbind, control the time in beats between each pattern note. However it has a special mode: it has preset values. Select it with 3 and press alt-1 to set its value to "4", alt-2 for "2", alt-3 for "1", ..., etc.
-- velocity: a simple synth parameter, often used.
-- repeat: the pattern is wrapped in a Pn(pattern, repeat), so this control the number of repeat. Set to "0" means infinite repeat. Note: by default, when you play a node, it is looped indefinitely, but if you put it in a Pseq for example, it is played only N times specified in "repeat".
+* stepline: a very special parameter showing the current mode of the node. the default mode is \stepline, which is just a sequence of 8 notes (more information below)
+* amp: a simple synth parameter, controlling the amplification/level/volume/gain. You can also find it on the bottom part of Side GUI.
+* dur: like the \dur key in Pbind, control the time in beats between each pattern note. However it has a special mode: it has preset values. Select it with 3 and press alt-1 to set its value to "4", alt-2 for "2", alt-3 for "1", ..., etc.
+* velocity: a simple synth parameter, often used.
+* repeat: the pattern is wrapped in a Pn(pattern, repeat), so this control the number of repeat. Set to "0" means infinite repeat. Note: by default, when you play a node, it is looped indefinitely, but if you put it in a Pseq for example, it is played only N times specified in "repeat".
 
 ### Others parameters and parameters modes
 
