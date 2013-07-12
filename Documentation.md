@@ -18,7 +18,8 @@ See screenshots here: https://seco.trovebox.com/photos/list
 
 Track example: https://soundcloud.com/insomniark/viens-voir
 
-### Installation
+
+# Installation
 
 ## Dependancies
 * UGens plugins
@@ -27,7 +28,7 @@ Track example: https://soundcloud.com/insomniark/viens-voir
  * ..
 * custom extensions https://github.com/grirgz/extensions
 
-### Usage
+# Usage
 
 
 `
@@ -77,7 +78,7 @@ The basic element of Seco is called a node (not to be confused with a node on th
 
 Each key of the pbind is wrapped in an object too. This allow to change the
 
-## Graphic tutorial
+# Graphic tutorial
 
 Main gui:
 
@@ -122,7 +123,7 @@ At the top of the side gui, there is a list of synth parameters (corresponding t
 you can select a parameter by using the 4*8 button matrix.
 There is a slider to adjust the value. Seco automatically allocate a bus for each synth parameter so you can tweak it in real-time. It automatically free the bus when the slider is no more visible.
 
-# Specials parameters
+### Specials parameters
 
 The first two lines are for special parameters, some are only used by Pbind. They mainly control the notes score rather than the synths parameters.
 
@@ -132,7 +133,7 @@ The first two lines are for special parameters, some are only used by Pbind. The
 - velocity: a simple synth parameter, often used.
 - repeat: the pattern is wrapped in a Pn(pattern, repeat), so this control the number of repeat. Set to "0" means infinite repeat. Note: by default, when you play a node, it is looped indefinitely, but if you put it in a Pseq for example, it is played only N times specified in "repeat".
 
-# Others parameters and parameters modes
+### Others parameters and parameters modes
 
 Parameters often found in synths (always put at the begining of the list in the Side GUI):
 * sustain
@@ -151,7 +152,7 @@ Some available modes (note: others modes are broken currently):
 * scoreseq: use the value specified in the noteline (see below)
 * pkey: set the pkey mode, the parameter is a Pkey(param_name), so it use value passed by the input pattern (see below)
 
-## node modes
+### Node modes
 
 Each node have a mode, the default mode is \stepline. To choose a mode, press alt-shift-q.
 
