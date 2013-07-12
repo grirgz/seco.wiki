@@ -31,7 +31,7 @@ Track example: https://soundcloud.com/insomniark/viens-voir
 # Usage
 
 
-`
+```
 // load and init the Seco code, return a reference to the main object
 // the main object is also stored in Mdef.main
 
@@ -70,7 +70,7 @@ Mdef.main.samplekit_manager.parse_samplekit_dir;
 // show the main gui (called the side gui)
 
 Mdef.side_gui;
-`
+```
 
 The basic element of Seco is called a node (not to be confused with a node on the SC server). a node is basically a wrapper around a pattern, so it can always be used as a pattern. When playing a node, Seco put the node's pattern in an EventPatternProxy and call .play on it.
 
@@ -164,13 +164,13 @@ Each node have a mode, the default mode is \stepline. To choose a mode, press al
 * noteline:
 	the pattern have a key \noteline, for example equal to 
 	
-	`
+	```
 	Pseq([
 		(midinote: 65, sustain:0.2, dur:3),
 		(midinote: 64, sustain:0.4, dur:1),
 		(midinote: 60, sustain:0.1, dur:2),
 	])
-	`
+	```
 
 	the pattern parameters "midinote", "sustain" and "dur" are set by this pattern, ignoring the value specified in Side GUI.
 
