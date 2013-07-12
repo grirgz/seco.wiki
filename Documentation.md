@@ -127,9 +127,15 @@ The first two lines are for special parameters, some are only used by Pbind. The
 
 * **stepline:** a very special parameter showing the current mode of the node. the default mode is \stepline, which is just a sequence of 8 notes (more information below)
 * **amp:** a simple synth parameter, controlling the amplification/level/volume/gain. You can also find it on the bottom part of Side GUI.
-* dur: like the \dur key in Pbind, control the time in beats between each pattern note. However it has a special mode: it has preset values. Select it with 3 and press alt-1 to set its value to "4", alt-2 for "2", alt-3 for "1", ..., etc.
-* velocity: a simple synth parameter, often used.
-* repeat: the pattern is wrapped in a Pn(pattern, repeat), so this control the number of repeat. Set to "0" means infinite repeat. Note: by default, when you play a node, it is looped indefinitely, but if you put it in a Pseq for example, it is played only N times specified in "repeat".
+* **dur:** like the \dur key in Pbind, control the time in beats between each pattern note. However it has a special mode: it has preset values. Select it with 3 and press alt-1 to set its value to "4", alt-2 for "2", alt-3 for "1", ..., etc.
+* **velocity:** a simple synth parameter, often used.
+* **repeat:** the pattern is wrapped in a Pn(pattern, repeat), so this control the number of repeat. Set to "0" means infinite repeat. Note: by default, when you play a node, it is looped indefinitely, but if you put it in a Pseq for example, it is played only N times specified in "repeat".
+
+### Edit parameter
+
+Select it and press NumpadEnter to enter directly a value.
+If it's an enveloppe, it open the env editor.
+If it's a bufnum, it open the sample chooser.
 
 ### Others parameters and parameters modes
 
@@ -144,11 +150,11 @@ The default parameter mode is Scalar, you can see it by the label "sca" under th
 To select another mode, press alt-shift-s
 
 Some available modes (note: others modes are broken currently):
-* synchrone: multiply the value by the tempo, so you can specify a time in beats instead of seconds. For example if a comb delay is set to 0.25 in synchrone mode, it will be automatically set to a quarter of a beat when you change the tempo. (Note: as in Pbind, sustain is already in beats when used by Pbind to set the synth gate argument, but in seconds when used directly by the synth)
-* synchrone_rate: multiply the value by the tempo. Same thing as synchrone but used for parameters in hertz. For example an LFO with frequency 2 will always have two period per beat.
-* preset: has preset values. use alt-X to select a preset slot, so you can set different value and switch between them (X is a number from 1 to 8)
-* scoreseq: use the value specified in the noteline (see below)
-* pkey: set the pkey mode, the parameter is a Pkey(param_name), so it use value passed by the input pattern (see below)
+* **synchrone:** multiply the value by the tempo, so you can specify a time in beats instead of seconds. For example if a comb delay is set to 0.25 in synchrone mode, it will be automatically set to a quarter of a beat when you change the tempo. (Note: as in Pbind, sustain is already in beats when used by Pbind to set the synth gate argument, but in seconds when used directly by the synth)
+* **synchrone_rate:** multiply the value by the tempo. Same thing as synchrone but used for parameters in hertz. For example an LFO with frequency 2 will always have two period per beat.
+* **preset:** has preset values. use alt-X to select a preset slot, so you can set different value and switch between them (X is a number from 1 to 8)
+* **scoreseq:** use the value specified in the noteline (see below)
+* **pkey:** set the pkey mode, the parameter is a Pkey(param_name), so it use value passed by the input pattern (see below)
 
 ### Node modes
 
@@ -159,7 +165,7 @@ Each node have a mode, the default mode is \stepline. To choose a mode, press al
 
 	Track editor (with two tracks in the screenshot):
 
-	[track editor](http://awesomeness.openphoto.me/custom/201304/score-editor-6d413b_870x870.jpg)
+	![track editor](http://awesomeness.openphoto.me/custom/201304/score-editor-6d413b_870x870.jpg)
 
 * **noteline:**
 	the pattern have a key \noteline, for example equal to 
@@ -188,3 +194,81 @@ Each node have a mode, the default mode is \stepline. To choose a mode, press al
 
 * **scoreline:**
 	A sampler mode with only one sample. alt-p to edit it.
+
+# Tracks
+
+## Common shortcuts
+
+* zoom in: right 
+* zoom out: left 
+* increase grid precision: ctrl-left
+* decrease grid precision: ctrl-right
+
+* add node: ctrl-leftClick
+* remove node: ctrl-rightClick
+* set end of pattern: leftClick
+* resize note: shift-leftClick and drag
+* drag to select multiples notes
+* delete selected notes: key "del"
+* copy selected notes: ctrl-c
+* paste copied notes: click where you want to paste, ctrl-v (use same midinote value)
+* paste copied notes transposed: click where you want to paste, ctrl-alt-v (transpose the note where you clicked)
+
+* select previous recording: key "home"
+* select next recording: key "end"
+
+(Note: there is some bugs, if you can't delete a note, move it first then delete it again)
+
+The note editor use different shortcut: 
+* h = left
+* l = right
+* j = down
+* k = up
+
+## Score sheets
+
+You can use differents scores and switch between them using alt-X (X is in 1..8)
+
+## Group tracks
+
+alt-g
+
+# Recording
+
+* set recording duration: ctrl-alt-b
+* start and stop recording: ctrl-r
+
+## Audio recording
+
+create a node wich start with "audiotrack" (must have a bufnum argument).
+
+Record with ctrl-r
+
+# Effects
+
+alt-f
+
+# Modulators
+
+alt-m
+
+# Timeline
+
+alt-l
+
+# Node matrix
+
+alt-m
+
+
+# Presets
+
+* load: ctrl-F1
+* save: ctrl-F2
+* rename: alt-r
+
+# special synthdefs (class instruments)
+
+Called "class instruments", begin with "ci xxxx" in libnode chooser.
+
+* show gui: alt-e
