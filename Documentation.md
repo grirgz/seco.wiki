@@ -125,8 +125,8 @@ There is a slider to adjust the value. Seco automatically allocate a bus for eac
 
 The first two lines are for special parameters, some are only used by Pbind. They mainly control the notes score rather than the synths parameters.
 
-* stepline: a very special parameter showing the current mode of the node. the default mode is \stepline, which is just a sequence of 8 notes (more information below)
-* amp: a simple synth parameter, controlling the amplification/level/volume/gain. You can also find it on the bottom part of Side GUI.
+* **stepline:** a very special parameter showing the current mode of the node. the default mode is \stepline, which is just a sequence of 8 notes (more information below)
+* **amp:** a simple synth parameter, controlling the amplification/level/volume/gain. You can also find it on the bottom part of Side GUI.
 * dur: like the \dur key in Pbind, control the time in beats between each pattern note. However it has a special mode: it has preset values. Select it with 3 and press alt-1 to set its value to "4", alt-2 for "2", alt-3 for "1", ..., etc.
 * velocity: a simple synth parameter, often used.
 * repeat: the pattern is wrapped in a Pn(pattern, repeat), so this control the number of repeat. Set to "0" means infinite repeat. Note: by default, when you play a node, it is looped indefinitely, but if you put it in a Pseq for example, it is played only N times specified in "repeat".
@@ -154,14 +154,14 @@ Some available modes (note: others modes are broken currently):
 
 Each node have a mode, the default mode is \stepline. To choose a mode, press alt-shift-q.
 
-* stepline:
+* **stepline:**
 	the pattern have a key \stepline equal to "Pseq([1,1,1,1, 1,1,1,1])". A 1 correspond to a note, and a 0 correspond to a \rest. You can change the Pseq sequence using the track editor, which represent the 1 by green rectangles. Press alt-p, and click on a note (green rectangle) to toggle it's state between 0 and 1. Press Escape to close the window.
 
 	Track editor (with two tracks in the screenshot):
 
 	[track editor](http://awesomeness.openphoto.me/custom/201304/score-editor-6d413b_870x870.jpg)
 
-* noteline:
+* **noteline:**
 	the pattern have a key \noteline, for example equal to 
 	
 	```
@@ -178,7 +178,7 @@ Each node have a mode, the default mode is \stepline. To choose a mode, press al
 
 	![note editor](http://awesomeness.openphoto.me/custom/201304/note-editor-65bb98_870x870.jpg)
 
-* sampleline:
+* **sampleline:**
 	Set the node in sampler mode.
 
 	If the synth have a "bufnum" parameter. Seco add a special parameter: "samplekit"
@@ -186,5 +186,5 @@ Each node have a mode, the default mode is \stepline. To choose a mode, press al
 	More information below.
 
 
-* scoreline:
+* **scoreline:**
 	A sampler mode with only one sample. alt-p to edit it.
