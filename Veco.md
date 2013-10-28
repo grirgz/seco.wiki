@@ -130,7 +130,7 @@ If I just edited the 2.1.scd score file, when I quit the step sequencer editor, 
 
 `Veco.save('1.1').stepseq = [ 1, 0, 1, 0, 1, 1, 1, 0 ];`
 
-Which just set the step sequence in memory, this sequence is retrieved by Veco('1.1').isrest (converted to boolean of course)
+Which just set the step sequence in memory, this sequence is retrieved by `Veco('1.1').isrest` (converted to boolean of course)
 
 ## Modulators
 
