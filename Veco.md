@@ -131,3 +131,53 @@ If I just edited the 2.1.scd score file, when I quit the step sequencer editor, 
 `Veco.save('1.1').stepseq = [ 1, 0, 1, 0, 1, 1, 1, 0 ];`
 
 Which just set the step sequence in memory, this sequence is retrieved by Veco('1.1').isrest (converted to boolean of course)
+
+## Modulators
+
+To write modulations of arguments, I just use Ndef :
+```
+Ndef(~name+++\lfo1, { SinOsc.kr(2).range(100,300) });
+Pdef(~name +++ \pre, Pbind(
+        \freq, Pseq([100,300,700,50,60,70],inf),
+        \ffreq, Ndef(~name+++\lfo1),
+));
+```
+
+## Effects
+
+To have effects, I need to define busses, but if i write something like this in my instrument file:
+~mybus = Bus.audio(s, 2)
+Each time the instrument file is executed, a new bus will be created, and if two instruments want to define their own bus, the variables names will clash (overwriting)
+
+So i written a class named BusDef, which works like Pdef
+
+BusDef(~name, \audio, 2)
+
+If you run it multiple times, it doesn't re-allocate a bus and just return the first one.
+
+Now I can write 
+
+\out, BusDef(~name)
+
+and 
+
+var in = In.ar(BusDef(~name))
+
+TODO: put example code here
+
+##  Dead code
+
+It's not very practical to always have all code in a file executed automatically, you often have experimental code, copies of old piece of codes, manually run code, etc
+
+So if you put 
+
+// END
+
+in a instrument/score file, anything after this line will be ignored
+
+## BufDef
+
+It allow to allocate a buffer from a sound file, with a Pdef naming style. It doesn't re-allocate a buffer if the sound file is already loaded in another buffer
+
+BufDef(~name, "/my/cool/sample.wav");
+\bufnum, BufDef(~name) 
