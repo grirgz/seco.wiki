@@ -23,7 +23,7 @@ Each score/variation is also a file containing supercollider code, and is execut
 This design has 3 goals:
 - Being just executed code allows a big freedom in what an instrument and a score is.
 - Putting them in separate files allows them to be edited: in edit mode, you push a cell button and the code of the score/instrument appear immediately in the text editor.
-- You can easily copy score to another cell the make variation of it: it is just a file copy operation.
+- You can easily copy score to another cell to make a variation of it: it is just a file copy operation.
 
 There is another file, the project init file, which is executed at project opening before executing the instruments files, this allow definition of global things like global functions or tempo of the project.
 
@@ -117,14 +117,17 @@ The goal is to have everything as simples code files in one directory. So you ca
 
 The loading is as simple as executing the files the directory.
 
-There is some data which can't be typed directly in the score file, for example data edited with a GUI or a MIDI controller. The best example here is the following line found in previous code examples :
+There is some data which can't be typed directly in the score file, for example data edited with a GUI or a MIDI controller. This data is written as supercollider code in a subdirectory "data" and executed after loading instruments files at project opening.
+
+
+The best example here is the following line found in previous code examples :
 
 `\isRest, Veco(~name).isrest,`
 
-------------------------
+This implement a step sequencer, with notes and rests. The steps are edited with the launchpad grid in a special mode, this avoid to write tedious patterns like `\amp, Pseq([1,0,0,0, 1,0,1,0],inf)` to have rhytms.
 
-Each project is in its own directory
-- init.scd: contains things like defining project-scope functions, setting the tempo, etc
-- instrument files: define the synthdef and the pdef, run at startup too
-- score files: just a block of code, usually containing pdef
-- data directory: contains data which is edited by gui or by launchpad, or recorded audio, so it should be saved here
+If I just edited the 2.1.scd score file, when I quit the step sequencer editor, the file 2.1.scd in the subdirectory data is written, containing the following generated string:
+
+`Veco.save('1.1').stepseq = [ 1, 0, 1, 0, 1, 1, 1, 0 ];`
+
+Which just set the step sequence in memory, this sequence is retrieved by Veco('1.1').isrest (converted to boolean of course)
