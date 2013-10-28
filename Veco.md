@@ -175,7 +175,7 @@ So if you put
 
 in a instrument/score file, anything after this line will be ignored
 
-## BufDef
+## Samples and buffers
 
 It allow to allocate a buffer from a sound file, with a Pdef naming style. It doesn't re-allocate a buffer if the sound file is already loaded in another buffer
 
