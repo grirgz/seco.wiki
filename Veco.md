@@ -71,9 +71,55 @@ SynthDef(~name, { arg out=0, amp=0.1, gate=1, pan=0, spread=0.8, freq=200, doneA
 
 ```
 
+Stored in 2.scd
 
+### Example of a score file:
 
+```
+Pdef(~name +++ \pre, Pbind(
+        \freq, Pseq([100,300,700,50,60,70],inf),
+        \ffreq, Pseq([450,100,300,700,50,60,70]*4,inf),
+));
+```
 
+Stored in 2.1.scd
+
+Another score file:
+
+```
+Pdef(~name +++ \pre, Pbind(
+        \freq, Prand([100,500],inf),
+        \ffreq, Pwhite(100,1000),
+));
+```
+
+Stored in 2.2.scd
+
+When the code is executed, it symply redefine the Pdef to switch the score of the instrument, all the power is taken from JITLib!
+
+The instruments are stored with filenames 1.scd, 2.scd, 3.scd, etc (first column, second column, etc)
+The scores are stored as 1.1.scd (wich stands for instrument number one, score number one), 1.2.scd (instrument number 1, score number two (which is the second cell in the column).
+The goal is to easily find the corresponding file from the coordinates of a cell button, and know what is edited when you see in the text editor that you edit the 5.4.scd file.
+
+### Why using ~name ?
+
+If you hardcode the names of Synthdefs, Pdefs, etc, when you copy your code to another cell, you have to find/replace the name everywhere. With ~name, all you have to do is change the first line of the file.
+
+The renaming is done automatically when using the copy/paste feature of Veco.
+
+If you need to use severals Pdef for examples, you can use `(~name ++ \a_suffix).asSymbol`, i defined the operator +++ to do the same, shorter.
+
+When a cell code is executed, Veco automatically define ~name to the value of the instrument ~name, so you don't have to define ~name in each score file, just in the instrument file.
+
+## Saving, loading and dynamic score data
+
+The goal is to have everything as simples code files in one directory. So you can read/copy/edit eveything, and a simple copy of the directory make a copy of a project, or a backup.
+
+The loading is as simple as executing the files the directory.
+
+There is some data which can't be typed directly in the score file, for example data edited with a GUI or a MIDI controller. The best example here is the following line found in previous code examples :
+
+`\isRest, Veco(~name).isrest,`
 
 ------------------------
 
