@@ -32,8 +32,8 @@ There is another file, the project init file, which is executed at project openi
 If you can put anything in instrument and score, for the moment i keep the simple schema :
 - the instrument file contains a synthdef and a basic Pdef, this Pdef contains another chained Pdef which is defined in scores files
 - the scores files contains redefinitions of the Pdef.
-`
 
+```
 ~name = \2;
 
 (
@@ -56,6 +56,7 @@ SynthDef(~name, { arg out=0, amp=0.1, gate=1, pan=0, spread=0.8, freq=200, doneA
         Out.ar(out, sig);
  }).add;
  );
+
  (
  if(Pdef(~name +++ \pre).source.isNil) { Pdef(~name +++ \pre, Pbind()) };
  Pdef(~name, Pdef(~name +++ \pre) <> Pbind(
@@ -68,7 +69,7 @@ SynthDef(~name, { arg out=0, amp=0.1, gate=1, pan=0, spread=0.8, freq=200, doneA
  ))
  );
 
-`
+```
 
 
 
