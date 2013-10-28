@@ -20,13 +20,13 @@ You can only have one cell active in a column: for example you can put a bass in
 - Step sequencer mode: grid allow to edit the sequence of the score/cell
 - Mixer mode: a mode where you can start/stop instruments, execute instrument file, open instrument file, mute pattern and fade-out the instrument
 - Copy/paste: you can copy and paste
-   - a cell
-   - a row
-   - a column
-   - the playing cells
-   - copy and paste across different projects
+ - a cell
+ - a row
+ - a column
+ - the playing cells
+ - copy and paste across different projects
 - the virtual grid is 64*64 cells (so 64 instruments and 64 scores for each instrument), so you can move the view up/down/left/right
-   - holding the mixer button and pushing the cell in column 2 row 3 move the view to row 24 column 16
+ - holding the mixer button and pushing the cell in column 2 row 3 move the view to row 24 column 16
 
 ## Now concretely, how is it working ?
 
