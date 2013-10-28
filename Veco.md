@@ -62,6 +62,8 @@ This design has 3 goals:
 
 There is another file, the project init file, which is executed at project opening before executing the instruments files, this allow definition of global things like global functions or tempo of the project.
 
+With this design, you are not limited to have a Synthdef/Pdef in each column, you can put a SynthDef definition in each cell of the column so you can redefine the instrument of a pattern, you can play a Ndef instead of a Pdef, you can put chords score which apply globally to every patterns, you can even show GUI or put other general usefull functions.
+
 ### Exemple of instrument file:
 
 If you can put anything in instrument and score, for the moment i keep the simple schema :
@@ -144,7 +146,7 @@ If you hardcode the names of Synthdefs, Pdefs, etc, when you copy your code to a
 
 The renaming is done automatically when using the copy/paste feature of Veco.
 
-If you need to use severals Pdef for examples, you can use `(~name ++ \a_suffix).asSymbol`, i defined the operator +++ to do the same, shorter.
+If you need to use several Pdef for examples, you can use `(~name ++ \a_suffix).asSymbol`, i defined the operator +++ to do the same, shorter.
 
 When a cell code is executed, Veco automatically define ~name to the value of the instrument ~name, so you don't have to define ~name in each score file, just in the instrument file.
 
