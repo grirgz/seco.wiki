@@ -17,7 +17,7 @@ You can only have one cell active in a column: for example you can put a bass in
 ## Features
 
 - Edit mode: push a cell button and the text editor open the associated file
-- Step sequencer mode: grid allow to edit the sequence of the score/cell
+- Step sequencer mode: grid allow to edit the steps of the score/cell
 - Mixer mode: a mode where you can start/stop instruments, execute instrument file, open instrument file, mute pattern and fade-out the instrument
 - Copy/paste: you can copy and paste
  - a cell
@@ -27,6 +27,27 @@ You can only have one cell active in a column: for example you can put a bass in
  - copy and paste across different projects
 - the virtual grid is 64*64 cells (so 64 instruments and 64 scores for each instrument), so you can move the view up/down/left/right
  - holding the mixer button and pushing the cell in column 2 row 3 move the view to row 24 column 16
+- a GUI to show sliders corresponding to volume of each instrument
+- vim keyboard shortcuts to easily edit instruments/scores files
+
+## Vim
+
+Why use the Vim editor ? Because it can be controlled from Supercollider (vim server mode), to open files, insert text, etc.
+
+I also implemented the following keyboard shortcuts
+- F9 + letter: open the instrument file corresponding to letter (4 rows on the keyboard, 8 key by row, so you can access to 32 instruments)
+- F11 + letter: same thing, but for opening scores of the current instrument
+- F11 + 0: open the instrument of the current score
+- F4 + letter: can execute several conveniants macros:
+ - j: connect MIDI controllers, ardour, etc, to supercollider
+ - m: show the volume mixer
+ - v: show the master volume
+ - l: show the levels vu-meter
+ - t: show the server node-tree
+ - s: show the stethoscope
+ - f: show the spectrometre
+
+Another useful feature is snippets, like TextMate, you can found them in: https://github.com/grirgz/vimrc/blob/master/UltiSnips-2.1/UltiSnips/supercollider.snippets
 
 ## Now concretely, how is it working ?
 
@@ -113,7 +134,9 @@ When the code is executed, it symply redefine the Pdef to switch the score of th
 
 The instruments are stored with filenames 1.scd, 2.scd, 3.scd, etc (first column, second column, etc)
 The scores are stored as 1.1.scd (wich stands for instrument number one, score number one), 1.2.scd (instrument number 1, score number two (which is the second cell in the column).
-The goal is to easily find the corresponding file from the coordinates of a cell button, and know what is edited when you see in the text editor that you edit the 5.4.scd file.
+The goal is to easily find the corresponding file from the coordinates of a cell button, and know what is edited when you see  you are editing the 5.4.scd file in the text editor.
+
+To see what a project directory looks like: https://github.com/grirgz/seco_live/tree/master/vlive/v9
 
 ### Why using ~name ?
 
