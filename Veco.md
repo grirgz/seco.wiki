@@ -62,7 +62,7 @@ This design has 3 goals:
 
 There is another file, the project init file, which is executed at project opening before executing the instruments files, this allow definition of global things like global functions or tempo of the project.
 
-With this design, you are not limited to have a Synthdef/Pdef in each column, you can put a SynthDef definition in each cell of the column so you can redefine the instrument of a pattern, you can play a Ndef instead of a Pdef, you can put chords score which apply globally to every patterns, you can even show GUI or put other general usefull functions.
+With this design, you are not limited to have a Synthdef/Pdef in each column, you can put a SynthDef definition in each cell of the column so you can redefine the instrument of a pattern, you can play a Ndef instead of a Pdef, you can put chords score which apply globally to every patterns, you can even show GUI or put other general useful functions.
 
 ### Exemple of instrument file:
 
@@ -132,7 +132,7 @@ Pdef(~name +++ \pre, Pbind(
 
 Stored in 2.2.scd
 
-When the code is executed, it symply redefine the Pdef to switch the score of the instrument, all the power is taken from JITLib!
+When the code is executed, it symply redefine the Pdef to switch the score of the instrument, all the power come from JITLib!
 
 The instruments are stored with filenames 1.scd, 2.scd, 3.scd, etc (first column, second column, etc)
 The scores are stored as 1.1.scd (wich stands for instrument number one, score number one), 1.2.scd (instrument number 1, score number two (which is the second cell in the column).
@@ -146,7 +146,7 @@ If you hardcode the names of Synthdefs, Pdefs, etc, when you copy your code to a
 
 The renaming is done automatically when using the copy/paste feature of Veco.
 
-If you need to use several Pdef for examples, you can use `(~name ++ \a_suffix).asSymbol`, i defined the operator +++ to do the same, shorter.
+If you need to use several Pdef for examples, you can use `(~name ++ \a_suffix).asSymbol`, I defined the operator +++ to do the same, shorter.
 
 When a cell code is executed, Veco automatically define ~name to the value of the instrument ~name, so you don't have to define ~name in each score file, just in the instrument file.
 
@@ -154,7 +154,7 @@ When a cell code is executed, Veco automatically define ~name to the value of th
 
 The goal is to have everything as simples code files in one directory. So you can read/copy/edit eveything, and a simple copy of the directory make a copy of a project, or a backup.
 
-The loading is as simple as executing the files the directory.
+The loading is as simple as executing the files in the directory.
 
 There is some data which can't be typed directly in the score file, for example data edited with a GUI or a MIDI controller. This data is written as supercollider code in a subdirectory "data" and executed after loading instruments files at project opening.
 
