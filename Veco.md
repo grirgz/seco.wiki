@@ -29,6 +29,14 @@ You can only have one cell active in a column: for example you can put a bass in
  - holding the mixer button and pushing the cell in column 2 row 3 move the view to row 24 column 16
 - a GUI to show sliders corresponding to volume of each instrument
 - vim keyboard shortcuts to easily edit instruments/scores files
+- scores objects (Sdef) which allow
+ - recording live audio
+ - recording MIDI (soon with a piano roll GUI editor)
+ - presets for Ndef and Pdef with GUI editor and morphing (also handling envs and arrays arguments)
+ - (soon) a custom curve/enveloppe editor
+- a framework for using CC MIDI controllers (assigning CC for each track or score)
+- a matrix editor for assigning FX to tracks
+- lot of others little features =)
 
 ## Vim
 
