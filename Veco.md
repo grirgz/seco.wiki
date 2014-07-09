@@ -13,8 +13,15 @@ You can only have one cell active in a column: for example you can put a bass in
 
 - If you push a cell button and the instrument is not playing, Veco will play it (eg: Pdef(~name).play)
 - If you push a cell button with no score attached to it, Veco will stop the instrument (eg: Pdef(~name).stop) 
+
 ## Installation
 
+Decompress the seco tarball (or git clone) into your extension directory.
+Decompress the exemple project folder tarball into a directory of your choice.
+
+You need two folders :
+- a project root folder (Veco.user_path)
+- a sample root folder (BufDef Default to sound folder of supercollider)
 
 ## Features
 
