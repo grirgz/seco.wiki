@@ -2,8 +2,8 @@
 
 The main components of this project are :
 - Supercollider
-- Vim
-- Launchpad
+- Vim (compatible SC-IDE too)
+- Launchpad (a GUI is available to emulate it if you don't own a launchpad but less convenient of course)
 
 The workflow is organized around the concept of a grid (like the launchpad grid) :
 - each column represent an instrument
@@ -13,6 +13,8 @@ You can only have one cell active in a column: for example you can put a bass in
 
 - If you push a cell button and the instrument is not playing, Veco will play it (eg: Pdef(~name).play)
 - If you push a cell button with no score attached to it, Veco will stop the instrument (eg: Pdef(~name).stop) 
+## Installation
+
 
 ## Features
 
