@@ -49,7 +49,7 @@ You need two folders :
 
 ## Vim
 
-Why use the Vim editor ? Because it can be controlled from Supercollider (vim server mode), to open files, insert text, etc.
+Why use the Vim editor ? Because it can be controlled from Supercollider (vim server mode), to open files, insert text, etc. (note: now the IDE can used too)
 
 I also implemented the following keyboard shortcuts
 - F9 + letter: open the instrument file corresponding to letter (4 rows on the keyboard, 8 key by row, so you can access to 32 instruments)
