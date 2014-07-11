@@ -182,11 +182,11 @@ The best example here is the following line found in previous code examples :
 
 This implement a step sequencer, with notes and rests. The steps are edited with the launchpad grid in a special mode, this avoid to write tedious patterns like `\amp, Pseq([1,0,0,0, 1,0,1,0],inf)` to have rhytms.
 
-If I just edited the 2.1.scd score file, when I quit the step sequencer editor, the file 2.1.scd in the subdirectory data is written, containing the following generated string:
+When exiting the step sequencer editor of the cell 2.1, the file 2.1.scd in the subdirectory data is written, containing the following generated string:
 
-`Veco.save('1.1').stepseq = [ 1, 0, 1, 0, 1, 1, 1, 0 ];`
+`Veco.save('2.1').stepseq = [ 1, 0, 1, 0, 1, 1, 1, 0 ];`
 
-Which just set the step sequence in memory, this sequence is retrieved by `Veco('1.1').isrest` (converted to boolean of course)
+Which just set the step sequence in memory, this sequence is retrieved by `Veco('2.1').isrest` (converted to boolean of course)
 
 ## Modulators
 
@@ -207,11 +207,11 @@ Each time the instrument file is executed, a new bus will be created, and if two
 
 So i written a class named BusDef, which works like Pdef
 
-BusDef(~name, \audio, 2)
+BusDef(~name, \audio, 2); // type \audio or \control, 2 channels
 
 If you run it multiple times, it doesn't re-allocate a bus and just return the first one.
 
-Now I can write 
+Now you can write 
 
 \out, BusDef(~name)
 
@@ -229,11 +229,34 @@ So if you put
 
 // END
 
-in a instrument/score file, anything after this line will be ignored
+in a instrument/score file, anything after this line will be ignored when the file is executed.
 
 ## Samples and buffers
 
 It allow to allocate a buffer from a sound file, with a Pdef naming style. It doesn't re-allocate a buffer if the sound file is already loaded in another buffer
 
-BufDef(~name, "/my/cool/sample.wav");
+BufDef(~name, "/my/cool/sample.wav"); // path can be relative to BufDef.root
 \bufnum, BufDef(~name) 
+
+## Copy and paste
+
+"mixer + launcher1" mean: hold the mixer button and push the first button in the last column (round buttons)
+
+shortcuts:
+- mixer + launcher1 : copy
+- mixer + launcher2 : paste
+- mixer + launcher3 : cut
+- mixer + launcher4 : link (still alpha)
+
+example : push mixer+launcher1, the "up" button light on to mean "copy mode", push a cell you want to copy. push mixer+launcher2, push the cell where you want to paste.
+
+If there is no instrument in the column where you paste the score, it will also be copy/pasted.
+
+### Copy row:
+If you push a launcher button instead of a cell, the whole row will be copied. You also select the row where you want to paste with a launcher button
+
+### Copy column
+Enter in mixer mode, then push mixer+launcher1, then push any cell, it will copy the whole column.
+
+### Copy playing scores
+push mixer+launcher1, all the playing scores will be copied automatically, then push mixer+launcher2 and push a launcher button to paste the copied cells as a row.
