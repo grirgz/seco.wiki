@@ -159,17 +159,17 @@ To see what a project directory looks like: https://github.com/grirgz/seco_live/
 
 ### Why using ~name ?
 
-If you hardcode the names of Synthdefs, Pdefs, etc, when you copy your code to another cell, you have to find/replace the name everywhere. With ~name, all you have to do is change the first line of the file.
+If you hardcode the names of Synthdefs, Pdefs, etc, when you copy your code to another cell, you have to find/replace the name everywhere. Using a variable ~name, the code is generic. When you push a cell button, Veco automatically define ~name to the value of project name + column index (eg: ~name = 'myproject-3'), then execute the code file.
 
-The renaming is done automatically when using the copy/paste feature of Veco.
+When you edit a cell, ~name is also automatically defined so you can run directly code from the editor. Warning: if you then open another file without using the launchpad edit button, the ~name will still point to the previous score so the result will not be what you expect.
 
-If you need to use several Pdef for examples, you can use `(~name ++ \a_suffix).asSymbol`, I defined the operator +++ to do the same, shorter.
+If you need to use several Pdef in one column, you can use `(~name ++ \a_suffix).asSymbol`, I defined the operator +++ to do the same but shorter: ~name +++ \a_suffix.
 
-When a cell code is executed, Veco automatically define ~name to the value of the instrument ~name, so you don't have to define ~name in each score file, just in the instrument file.
+Note: there is a ~name definition at the start of the instruments files, but now it's not used anymore (the line is skipped when executing the file). Before, ~name was just the column index, but you couldn't open multiple project at the same time without the instrument overwriting themselves. So now Veco add the project name as a prefix to ~name.
 
 ## Saving, loading and dynamic score data
 
-The goal is to have everything as simples code files in one directory. So you can read/copy/edit eveything, and a simple copy of the directory make a copy of a project, or a backup.
+The goal is to have everything as simples code files in one directory. So you can read/copy/edit everything, and a simple copy of the directory make a copy of a project, or a backup.
 
 The loading is as simple as executing the files in the directory.
 
