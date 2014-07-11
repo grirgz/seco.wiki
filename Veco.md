@@ -12,7 +12,8 @@ The workflow is organized around the concept of a grid (like the launchpad grid)
 You can only have one cell active in a column: for example you can put a bass instrument in the first column, put melody A in first cell and melody B in second cell, so when you push the second cell, the bass instrument stop playing melody A and start playing melody B.
 
 - If you push a cell button and the instrument is not playing, Veco will play it (eg: Pdef(~name).play)
-- If you push a cell button with no score attached to it, Veco will stop the instrument (eg: Pdef(~name).stop) 
+- If you push a cell button with no score attached to it, Veco will stop the instrument (eg: Pdef(~name).stop)
+- If you push a cell button which is already playing, depending on the current mode, Veco will stop it or run it again
 
 ## Installation
 
@@ -262,3 +263,28 @@ Enter in mixer mode, then push mixer+launcher1, then push any cell, it will copy
 push mixer+launcher1, all the playing scores will be copied automatically, then push mixer+launcher2 and push a launcher button to paste the copied cells as a row.
 
 Note: you can copy/paste from one project to another.
+
+## Mixer
+
+The mixer allow to change the volume of the tracks in real time, and also send the track output to channel effects with a "send fx" control.
+
+If you add `Veco(~name).make_mixer` in the instrument file, when you play a score, a Ndef will be automatically run. It allow to control the volume of the track with a slider, and to also control the "send fx" amount.
+
+You should set your synth output bus to this Ndef (the bus is `BusDef(~name+++\mixer)`). This can be easily done by chaining your pattern to `Veco(~name).mixer` : 
+
+`
+(
+if(Pdef(~name +++ \pre).source.isNil) { Pdef(~name +++ \pre, Pbind()) };
+Pdef(~name, Pdef(~name +++ \pre) <> Pbind(
+    \instrument, \oscsampler,
+    \bufnum, BufDef(\moeten),
+    \bufnum, BufDef(\woodshop),
+    \degree, Pseq([0],inf),
+    \isRest, Veco(~name).isrest,
+    \dur, 1/8,
+    \amp, 0.21 * Pkey(\amp),
+) <> Veco(~name).mixer)
+);
+`
+
+Another value defined in `Veco(~name).mixer` is the \amp, which can also be controlled using the mixer GUI.
