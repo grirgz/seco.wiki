@@ -248,7 +248,7 @@ shortcuts:
 - mixer + launcher3 : cut
 - mixer + launcher4 : link (still alpha)
 
-example : push mixer+launcher1, the "up" button light on to mean "copy mode", push a cell you want to copy. push mixer+launcher2, push the cell where you want to paste.
+example : push mixer+launcher1 (the "up" button light on to mean "copy mode"), push a cell you want to copy. push mixer+launcher2 (the "down" button light on to mean "paste mode"), push the cell where you want to paste.
 
 If there is no instrument in the column where you paste the score, it will also be copy/pasted.
 
@@ -260,3 +260,5 @@ Enter in mixer mode, then push mixer+launcher1, then push any cell, it will copy
 
 ### Copy playing scores
 push mixer+launcher1, all the playing scores will be copied automatically, then push mixer+launcher2 and push a launcher button to paste the copied cells as a row.
+
+Note: you can copy/paste from one project to another.
