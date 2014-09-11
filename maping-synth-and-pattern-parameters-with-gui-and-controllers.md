@@ -17,8 +17,18 @@
 - control rate
   - bus
   - stream/pattern
+- update type
+  - sync
+  - async
+
 - exemples
   - controlling a ndef
   - controlling a synthdef via pattern
   - controlling an object
   - controlling a sequencer
+
+- tutorial
+  - range and ControlSpec
+  - controlling a ndef with gui (.edit), controller, custom gui
+  - controlling a synth with gui (.edit ??), controller, custom gui
+  - controlling a variable with gui (??), controller, custom gui
