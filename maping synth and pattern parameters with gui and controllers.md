@@ -1,5 +1,5 @@
-Synthdef(\plop, {..})
-Ndef(\plop, {})
+- Synthdef(\plop, {..})
+- Ndef(\plop, {})
 Pdef(\plop,Pbind())
 
 MIDIDef(...)
