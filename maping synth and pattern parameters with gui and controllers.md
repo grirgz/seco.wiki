@@ -1,16 +1,28 @@
-- controlling source
+- controlling target
   - Synthdef(\plop, {..})
   - Ndef(\plop, {})
+  - Pbind
   - Pdef(\plop,Pbind())
-- controlling target
+  - variable
+  - bus
+- controlled source
   - MIDIDef(...)
   - Knob.action
   - EZSlider
   - MIDIBoard
-- controlling automation
+- control automation
   - Ndef
   - Pattern
   - Buss pattern
+- control recording
+  - bus/buffer
+  - bus/pattern
+  - event/pattern
+- recording format
+  - sound file
+  - source code
+  - archive
+  - text file
 - control type
   - button
   - knob/slider
@@ -20,6 +32,8 @@
 - update type
   - sync
   - async
+- source type
+  - 
 
 - exemples
   - controlling a ndef
@@ -32,3 +46,5 @@
   - controlling a ndef with gui (.edit), controller, custom gui
   - controlling a synth with gui (.edit ??), controller, custom gui
   - controlling a variable with gui (??), controller, custom gui
+
+
