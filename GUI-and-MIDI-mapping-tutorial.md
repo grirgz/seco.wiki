@@ -1,13 +1,4 @@
-to control something with a GUI, you need :
-- the model (Ndef, Pdef, a variable, etc)
-- the view (a GUI object like a Knob or a Slider)
-- the controller :
-  - a method to update the view when the model change
-  - a method to change the model when acting on the view
-
-practically:
-
-Say you want to control the \freq parameter of a Ndef with a GUI Knob:
+Say you want to control the \freq parameter of a Ndef using a GUI Knob:
 
 (
 Ndef(\mysynth, { arg freq=200;
@@ -15,7 +6,7 @@ Ndef(\mysynth, { arg freq=200;
 }).play;
 )
 
-We can write a function which build a GUI. In this function, we create a window, a knob, a layout to contain the knob (because you will quickly want to display more than one knob in your GUI), and a ControlSpec to convert values from GUI to real values used by the Ndef.
+We will now write a function which build a GUI. In this function, we create a window, a knob, a layout to contain the knob (because you will quickly want to display more than one knob in your GUI), and a ControlSpec to convert values from GUI to real values used by the Ndef.
 
 Then we initialize the knob to the current value of the Ndef parameter \freq
 
@@ -152,3 +143,49 @@ SkipJack is an object which will run a function periodically, even if we hit Cmd
 )
 
 As you guessed, the drawbacks are the inverse of the synchronous method: the GUI updating is not smooth but it save CPU if a lot of changes are going on.
+
+----------------------
+
+The theory behind this is the Model-View-Controller principle. The Ndef is the model, it hold the value you want to control. The GUI or MIDI part (can also be OSC, HID or whatever ways to control and view the value) is the view. And the controller is the methods we have seen to update the model when the view is changed (.action) or to update all the views when the model is changed (SimpleController or SkipJack)
+
+--------------------- Param
+
+As you see, this is a lot of work just to control a parameter. If you have lot of parameters to control from several different models (Ndef, Pdef, Synth, Bus, variables), it will take you a lot of effort to write it. But the real difficulty is to write a system generic enough to avoid rewriting all time the same code just because you want to control another Ndef or use a different GUI. 
+
+That's why I've written the Param quark. Let's see this again using Param :
+
+(
+Ndef(\mysynth, { arg freq=200;
+  SinOsc.ar(freq) ! 2;
+}).play;
+)
+
+Now we create a Param object which is simply a reference to the parameter we want to control.
+
+~p = Param( Ndef(\mysynth), \freq, ControlSpec(20, 20000, \exp) );
+
+Now let's write a GUI:
+
+(
+~make_gui = { arg param;
+  var win, layout, knob, spec;
+  win = Window.new;
+  knob = Knob.new;
+  layout = HLayout.new;
+
+  knob.mapParam(param); // connect the knob to a parameter
+
+  layout.add(knob);
+  win.layout = layout;
+  win.front;
+};
+~make_gui.(~param); // this GUI can control every parameter we want
+)
+
+As you can see, the code is not so smaller, but that's because we always need to create windows and layouts. The code used to connect the knob and the Ndef parameter is now just one line. And as a bonus, your GUI is now generic and can control every parameter we want :
+
+~make_gui.( Param( Ndef(\mysynth), \amp, ControlSpec(0,1) ); // now control the amplitude
+
+Let's control it with MIDI:
+
+MIDIMap(\k1, ~param); // you should first define \k1 to be your first MIDI knob in your startup file
