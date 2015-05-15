@@ -167,7 +167,7 @@ Now we create a Param object which is simply a reference to the parameter we wan
 Now let's write a GUI:
 
 (
-~make_gui = { arg param;
+~make_gui = { arg param; // take a Param in argument
   var win, layout, knob, spec;
   win = Window.new;
   knob = Knob.new;
@@ -189,3 +189,6 @@ As you can see, the code is not so smaller, but that's because we always need to
 Let's control it with MIDI:
 
 MIDIMap(\k1, ~param); // you should first define \k1 to be your first MIDI knob in your startup file
+
+
+What you have learned in this tutorial is still necessary because a GUI don't just control parameters, there will always be a case not covered by Param quark when you will need to write your custom .action function and SimpleController/SkipJack objects. But now with Param, you have a quick and elegant way to cover 90% of your GUI and MIDI writing needs.
